@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Focus</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Pomodoro Focus</h1>
+      <p>Работай концентрированно, отдыхай вовремя</p>
+    </header>
+
+    <section class="modes">
+      <button class="mode active" data-mode="focus">Фокус</button>
+      <button class="mode" data-mode="short">Короткий перерыв</button>
+      <button class="mode" data-mode="long">Длинный перерыв</button>
+    </section>
+
+    <section class="timer-block">
+      <div class="timer" id="timer">25:00</div>
+      <p class="status" id="status">Готов к работе</p>
+    </section>
+
+    <section class="controls">
+      <button id="start" class="primary">Старт</button>
+      <button id="pause">Пауза</button>
+      <button id="reset">Сброс</button>
+    </section>
+
+    <section class="progress">
+      <p>Завершено сегодня: <span id="completed">0</span></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
