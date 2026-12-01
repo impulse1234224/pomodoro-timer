@@ -150,7 +150,7 @@ function completeSession() {
   completedToday++;
   completedElement.textContent = completedToday;
   saveCompletedToday();
-
+  updateGoalProgress();
   updateStatus("Фокус-сессия завершена");
   playBeep();
   showNotification();
@@ -270,6 +270,7 @@ function saveUserSettings() {
   }
 
   updateTimer();
+  updateGoalProgress();
   showSettingsMessage("Настройки сохранены", "success");
 }
 
@@ -307,3 +308,10 @@ function createNotification() {
     console.warn("Не удалось показать уведомление:", error);
   }
 }
+function updateGoalProgress() {
+  document.getElementById("goalView").textContent = dailyGoal;
+  const percent = Math.min(100, (completedToday / dailyGoal) * 100);
+  document.getElementById("progressFill").style.width = percent + "%";
+}
+
+updateGoalProgress();
