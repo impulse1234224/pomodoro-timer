@@ -153,6 +153,7 @@ function completeSession() {
 
   updateStatus("Фокус-сессия завершена");
   playBeep();
+  showNotification();
 }
 
 function playBeep() {
@@ -278,3 +279,31 @@ longInput.value = settings.long;
 goalInput.value = dailyGoal;
 
 saveSettingsButton.addEventListener("click", saveUserSettings);
+function showNotification() {
+  if (!("Notification" in window)) {
+    return;
+  }
+
+  if (Notification.permission === "granted") {
+    createNotification();
+    return;
+  }
+
+  if (Notification.permission !== "denied") {
+    Notification.requestPermission().then(permission => {
+      if (permission === "granted") {
+        createNotification();
+      }
+    });
+  }
+}
+
+function createNotification() {
+  try {
+    new Notification("Pomodoro завершён", {
+      body: `Ты завершил ${completedToday} из ${dailyGoal} Pomodoro сегодня.`
+    });
+  } catch (error) {
+    console.warn("Не удалось показать уведомление:", error);
+  }
+}
