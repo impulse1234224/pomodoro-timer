@@ -192,3 +192,89 @@ resetButton.addEventListener("click", resetTimer);
 completedElement.textContent = completedToday;
 updateTimer();
 updateStatus(`${modeNames[currentMode]} готов`);
+const focusInput = document.getElementById("focusMinutes");
+const shortInput = document.getElementById("shortMinutes");
+const longInput = document.getElementById("longMinutes");
+const goalInput = document.getElementById("dailyGoal");
+const saveSettingsButton = document.getElementById("saveSettings");
+const settingsMessage = document.getElementById("settingsMessage");
+
+let dailyGoal = loadDailyGoal();
+
+function loadDailyGoal() {
+  const saved = Number(localStorage.getItem("pomodoroDailyGoal"));
+
+  if (!Number.isInteger(saved) || saved < 1 || saved > 20) {
+    return 4;
+  }
+
+  return saved;
+}
+
+function showSettingsMessage(text, type) {
+  settingsMessage.textContent = text;
+  settingsMessage.className = type;
+}
+
+function saveUserSettings() {
+  const focus = Number(focusInput.value);
+  const short = Number(shortInput.value);
+  const long = Number(longInput.value);
+  const goal = Number(goalInput.value);
+
+  if (
+    !Number.isInteger(focus) ||
+    !Number.isInteger(short) ||
+    !Number.isInteger(long) ||
+    !Number.isInteger(goal)
+  ) {
+    showSettingsMessage("Введите целые числа", "error");
+    return;
+  }
+
+  if (focus < 1 || focus > 180) {
+    showSettingsMessage("Фокус должен быть от 1 до 180 минут", "error");
+    return;
+  }
+
+  if (short < 1 || short > 60) {
+    showSettingsMessage("Короткий перерыв должен быть от 1 до 60 минут", "error");
+    return;
+  }
+
+  if (long < 1 || long > 90) {
+    showSettingsMessage("Длинный перерыв должен быть от 1 до 90 минут", "error");
+    return;
+  }
+
+  if (goal < 1 || goal > 20) {
+    showSettingsMessage("Цель на день должна быть от 1 до 20 Pomodoro", "error");
+    return;
+  }
+
+  settings.focus = focus;
+  settings.short = short;
+  settings.long = long;
+  dailyGoal = goal;
+
+  saveSettings();
+  localStorage.setItem("pomodoroDailyGoal", dailyGoal);
+
+  if (currentMode === "focus") {
+    remainingSeconds = settings.focus * 60;
+  } else if (currentMode === "short") {
+    remainingSeconds = settings.short * 60;
+  } else {
+    remainingSeconds = settings.long * 60;
+  }
+
+  updateTimer();
+  showSettingsMessage("Настройки сохранены", "success");
+}
+
+focusInput.value = settings.focus;
+shortInput.value = settings.short;
+longInput.value = settings.long;
+goalInput.value = dailyGoal;
+
+saveSettingsButton.addEventListener("click", saveUserSettings);
