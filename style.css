@@ -179,3 +179,26 @@ button:hover {
   background: #22c55e;
   transition: width 0.4s;
 }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.stat {
+  padding: 14px 8px;
+  border-radius: 14px;
+  background: #0f172a;
+}
+
+.stat span {
+  display: block;
+  font-size: 28px;
+  font-weight: 700;
+  color: #22c55e;
+}
+
+.stat small {
+  color: #94a3b8;
+}
